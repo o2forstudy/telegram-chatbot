@@ -3,4 +3,4 @@ langgraph==1.2.25
 langchain-google-genai==4.5.4
 python-dotenv==1.2.4
 langgraph-checkpoint-sqlite==3.2.0
-python-telegram-bot==22.8
+python-telegram-bot[webhooks]==22.8

@@ -116,3 +116,16 @@ SQLite works while its file remains available, but cloud chat history may
 be lost on redeploys, restarts or spin-downs. The deployment is a prototype,
 not a reliable always-on or persistent database service. It does not access
 the files on your laptop.
+
+
+## Periodic reachability check
+
+On Render, health_check.py sends an HTTP GET to the service's public URL
+every 14 minutes while the bot is running. It is disabled in local polling
+mode (when RENDER_EXTERNAL_URL is not set). The root path has no registered
+handler, so a 404 response is expected and only verifies HTTP reachability,
+not Gemini, Telegram, or database health.
+
+The task is canceled when the bot shuts down. It cannot wake an already
+sleeping or crashed service, and it does not guarantee uninterrupted uptime
+or preserve SQLite files on an ephemeral disk.

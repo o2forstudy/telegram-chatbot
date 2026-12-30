@@ -10,6 +10,7 @@ from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandl
 
 from chatbot import build_chatbot
 from database import open_database
+from health_check import post_init, post_shutdown
 
 
 def is_authorized(update: Update, context: ContextTypes.DEFAULT_TYPE) -> bool:
@@ -111,7 +112,14 @@ def main():
         model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     )
 
-    app = Application.builder().token(token).concurrent_updates(False).build()
+    app = (
+        Application.builder()
+        .token(token)
+        .concurrent_updates(False)
+        .post_init(post_init)
+        .post_shutdown(post_shutdown)
+        .build()
+    )
     app.bot_data["authorized_user_id"] = user_id
     app.add_handler(CommandHandler("start", start))
     app.add_handler(

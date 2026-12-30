@@ -1,0 +1,15 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.sqlite
+*.sqlite3
+*.db
+
+# Persistent chat history (including SQLite journal files)
+data/
+*.sqlite3-*
+*.sqlite-*
+*.db-*
